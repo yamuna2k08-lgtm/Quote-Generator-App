@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quote Generator</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>✨ Daily Quote Generator ✨</h1>
+
+{% if error %}
+<p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% if quote %}
+<div class="card">
+<p>"{{ quote[0] }}"</p>
+<h3>- {{ quote[1] }}</h3>
+</div>
+{% else %}
+<div class="card">
+<p>Button-a click pannu, puthu quote vaangu!</p>
+</div>
+{% endif %}
+
+<form action="/new" method="POST">
+<button type="submit">New Quote</button>
+</form>
+
+<h2>📜 Last 10 Quotes</h2>
+{% for q, a in history %}
+<div class="history">
+<p>"{{ q }}" - <b>{{ a }}</b></p>
+</div>
+{% else %}
+<p>Innum history illa.</p>
+{% endfor %}
+
+</body>
+</html>
